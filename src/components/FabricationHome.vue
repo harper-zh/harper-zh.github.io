@@ -8,12 +8,7 @@ import 'primeicons/primeicons.css'
       <img class="photo" src="/images/avatar.jpg" alt="Portrait of Yuan Zhang" />
       <div>
         <h1 id="intro-title">Hi, I’m Yuan Zhang.</h1>
-        <p class="lead">I’m interested in how computational tools can support the continuous interaction between
-          designing and making.</p>
-        <p class="sub">In digital fabrication, making is not simply the execution of a predefined design. Material
-          behavior, fabrication constraints, and unexpected outcomes often require designers to observe, evaluate, and
-          adjust their work. I’m interested in how interactive systems can help designers understand these outcomes,
-          identify what needs to change, and use feedback from fabrication to inform further design decisions.</p>
+        <p class="lead">I’m interested in developing interactive computational tools that support iterative design and making.</p>
         <p class="meta">Spatial Algorithm Engineer, building AI-driven interior design tools<br />Background in
           computational design, robotic fabrication, and machine learning</p>
         <div class="actions">
@@ -34,16 +29,12 @@ import 'primeicons/primeicons.css'
       </div>
       <div class="pillars">
         <article class="pillar">
-          <h3>Observe</h3>
-          <p>Material behavior, fabrication constraints, and unexpected outcomes during fabrication.</p>
+          <h3>Human–AI Co-Design</h3>
+          <p>How can AI support designers in expressing and refining their intentions through multimodal, iterative interactions, while keeping them actively involved in the design process?</p>
         </article>
         <article class="pillar">
-          <h3>Intervene</h3>
-          <p>Adjusting the design while making is underway, rather than after the fact.</p>
-        </article>
-        <article class="pillar">
-          <h3>Learn</h3>
-          <p>Feeding physical feedback back into the next round of design.</p>
+          <h3>Interactive Fabrication</h3>
+          <p>How can interactive systems help designers interpret physical outcomes, identify what to change, and use fabrication feedback to guide subsequent iterations?</p>
         </article>
       </div>
     </section>
@@ -79,7 +70,6 @@ import 'primeicons/primeicons.css'
 }
 
 .lead,
-.sub,
 .meta {
   font-size: 14px;
   line-height: 1.6;
@@ -87,16 +77,6 @@ import 'primeicons/primeicons.css'
 
 .lead {
   margin: 0 0 14px;
-}
-
-.sub {
-  margin: 0 0 18px;
-  color: #666;
-}
-
-.sub strong {
-  color: #1a1a1a;
-  font-weight: 700;
 }
 
 .meta {
@@ -188,7 +168,7 @@ import 'primeicons/primeicons.css'
 
 .pillars {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
