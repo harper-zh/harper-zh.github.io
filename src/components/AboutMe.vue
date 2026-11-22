@@ -1,163 +1,53 @@
 <script setup>
-
 import 'primeicons/primeicons.css'
-
-import { useRoute, useRouter } from 'vue-router';
-
-
-const router = useRouter();
-
-// const cardContents = ref([
-//     {
-//         title: '-Researches and Projects',
-//         // content:'My research focuses on robotic fabrication and robotic control in architectural design and construction, with an interest in exploring more with human-robot collaboration.',
-//         command: () => router.push('/research')
-
-
-//     },
-//     {
-//         title: '-Design Works',
-//         // content:'My research focuses on robotic fabrication and robotic control in architectural design and construction, with an interest in exploring more with human-robot collaboration',
-//         command: () => router.push('/design')
-
-//     },
-//     {
-//         title: '-Development and Comics',
-//         // content:'My research focuses on robotic fabrication and robotic control in architectural design and construction, with an interest in exploring more with human-robot collaboration',
-//         command: () => router.push('/others')
-//     }
-// ])
+import ProjectCards from './ProjectCards.vue'
+const fabrication = import.meta.env.MODE === 'fabrication'
 </script>
 <template>
-
-    <div class="aboutme-root">
-        <div class="row-view">
-            <div class="flex flex-row justify-center items-end gap-[10vw]">
-
-                <img src="/images/avatar.jpg" alt="Image" class="w-1/3" />
-
-                <div class="flex flex-col justify-end item-end gap-10 ">
-                    <h1 class="text-5xl font-bold text-black text-right">Hi, I'm Yuan Zhang</h1>
-                    <div class=" flex flex-col justify-between  gap-10 text-justify ">
-                        <p> I am currently a graduate student at the
-                            <a href="https://archialgo.com/" class="underline">
-
-                                Lab of Architectural Algorithms and Applications,
-
-                            </a>
-                            Southeast University, China, a lab with a 40-year relationship with ETH Zurich. I also
-                            earned my
-                            B.Arch from Southeast University.
-                            <br />
-
-
-                            My work focuses on computational design for digital fabrication
-                            and material performance.
-
-                            <br />
-                        </p>
-
-
-                        <div class="flex flex-row gap-10 justify-end">
-                            <div class="flex flex-row ">
-                                <p class="font-bold flex flex-row gap-2">Contact:
-                                    <a href="mailto:31415926harper@gmail.com">
-                                        <i class="pi pi-envelope" style="font-size: 1rem"> </i>
-                                    </a>
-                                    <a href="https://www.linkedin.com/in/yuan-zhang-769104306" target="_blank"><i
-                                            class="pi pi-linkedin" style="font-size: 1rem"></i></a>
-                                </p>
-
-
-                            </div>
-                            <div class="flex flex-row">
-                                <p class="font-bold">My Artwork Account:
-                                    <a href="https://www.xiaohongshu.com/user/profile/5fe15f78000000000101c1a9?xsec_token=&xsec_source=pc_note"
-                                        target="_blank">
-                                        <i class="pi pi-instagram" style="font-size: 1rem"> </i>
-                                    </a>
-                                </p>
-                            </div>
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-            </div>
-
+  <div class="page-stack">
+    <section class="home-intro" :class="{ 'fabrication-intro': fabrication }" aria-labelledby="intro-title">
+      <img class="portrait" :src="'/images/avatar.jpg'" alt="Yuan Zhang" />
+      <div>
+        <h1 id="intro-title">Hi, I’m Yuan Zhang.</h1>
+        <template v-if="fabrication">
+          <div id="research-interests" class="intro-narrative">
+            <p class="intro-copy">I'm interested in the relationship between designing and making, particularly how computational tools can support their continuous interaction.</p>
+            <p>In digital fabrication, making is not simply the execution of a predefined design. Material behavior, machine constraints, and unexpected outcomes often call for observation, judgment, and adjustment. I see these moments not merely as problems to solve, but as opportunities to reconsider and develop the design itself.</p>
+            <p>My research interest lies in <strong>interactive design and fabrication systems</strong> that connect digital design with physical making—enabling designers to intervene during fabrication, learn from physical feedback, and carry those insights into subsequent design iterations.</p>
+            <p class="muted">I hold a Master of Architecture from Southeast University and currently work as a Spatial Algorithm Engineer developing AI-driven interior design tools. My background spans computational design, robotic fabrication, and data-driven modeling.</p>
+          </div>
+          <p class="application-note"><em>Seeking PhD opportunities for Fall 2027 and Spring 2028.</em></p>
+        </template>
+        <template v-else>
+          <p class="intro-copy">I work with computational design, robotic fabrication, and machine learning.</p>
+          <p class="muted">I hold a Master of Architecture from Southeast University and currently work as a Spatial Algorithm Engineer developing AI-driven interior design tools.</p>
+          <p class="application-note">Seeking PhD opportunities for Fall 2027.</p>
+        </template>
+        <div class="inline-links contact-icons">
+          <a href="mailto:31415926harper@gmail.com" aria-label="Email Yuan Zhang" title="Email"><i class="pi pi-envelope" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/in/yuan-zhang-769104306" target="_blank" rel="noopener" aria-label="Yuan Zhang on LinkedIn" title="LinkedIn"><i class="pi pi-linkedin" aria-hidden="true"></i></a>
         </div>
-
-        <div class="column-view hidden">
-            <div class="flex flex-col gap-10">
-                <div class="flex flex-col gap-4 justify-between items-start">
-
-                    <img src="/images/avatar.jpg" alt="Image" class="w-full h-auto" />
-
-                </div>
-
-
-                <div class=" flex flex-col justify-between  gap-10 text-justify ">
-                    <div>
-                        <h1 class="text-2xl font-bold text-black ">Hi, I'm Yuan Zhang</h1>
-                        <p> I am currently a graduate student at the
-                            <a href="https://archialgo.com/" class="underline">
-
-                                Lab of Architectural Algorithms and Applications,
-
-                            </a>
-                            Southeast University, China, a lab with a 40-year relationship with ETH Zurich. I also
-                            earned my
-                            B.Arch from Southeast University.
-                            <br />
-                            
-                            My work focuses on computational design for digital fabrication
-                            and material performance.
-
-                            <br />
-                        </p>
-                    </div>
-
-                    <div class="flex flex-col gap-4 ">
-                        <div class="flex flex-row ">
-                            <p class="font-bold flex flex-row gap-2">Contact:
-                                <a href="mailto:31415926harper@gmail">
-                                    <i class="pi pi-envelope" style="font-size: 1rem"> </i>
-                                </a>
-                                <a href="https://www.linkedin.com/in/yuan-zhang-769104306" target="_blank"><i
-                                        class="pi pi-linkedin" style="font-size: 1rem"></i></a>
-                            </p>
-
-
-                        </div>
-                        <div class="flex flex-row">
-                            <p class="font-bold">My Artwork Account:
-                                <a href="https://www.xiaohongshu.com/user/profile/5fe15f78000000000101c1a9?xsec_token=&xsec_source=pc_note"
-                                    target="_blank">
-                                    <i class="pi pi-instagram" style="font-size: 1rem"> </i>
-                                </a>
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-        </div>
-    </div>
+      </div>
+    </section>
+    <section v-if="!fabrication" aria-labelledby="home-interests">
+      <div class="section-heading"><h2 id="home-interests">Research interests</h2></div>
+      <div class="interest-grid">
+        <div><h3>Human–AI Collaborative Design</h3><p class="muted">Reflective, iterative co-design with attention to changing intentions, shared initiative, and human agency.</p></div>
+        <div><h3>Interactive Design &amp; Fabrication</h3><p class="muted">Connecting fabrication-aware design, human intervention during making, and feedback from physical testing.</p></div>
+      </div>
+    </section>
+    <section aria-labelledby="selected-projects">
+      <div class="section-heading"><h2 id="selected-projects">Selected projects</h2><RouterLink class="text-link" to="/projects">All projects &amp; publications →</RouterLink></div>
+      <ProjectCards minimal />
+    </section>
+  </div>
 </template>
+
 <style scoped>
-@media (max-width: 1080px) {
-    .row-view {
-        display: none;
-
-    }
-
-    .column-view {
-        display: block
-    }
-}
+.fabrication-intro { align-items: start; }
+.intro-narrative { max-width: 720px; font-size: 1rem; line-height: 1.75; }
+.intro-narrative .intro-copy { max-width: none; margin: 16px 0 20px; }
+.intro-narrative p + p { margin-top: 18px; }
+.intro-narrative .muted { max-width: none; }
+.fabrication-intro .application-note { font-size: .875rem; margin-top: 22px; }
 </style>

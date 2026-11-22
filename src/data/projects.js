@@ -1,0 +1,5 @@
+export const projects = [
+  { slug: 'programmable-transparency', title: 'Programmable Anisotropic Transparency', type: 'Master’s thesis · 2024–2026', description: 'Robotic fabrication, automated optical measurement, and predictive modeling of 3D-printed PCTG panels.', image: '/images/re10.JPG', alt: 'Layered geometry of a transparent 3D-printed polymer panel' },
+  { slug: 'timber-floor-systems', title: 'Timber Floor Systems', type: 'Collaborative research · TUM · 2025', description: 'Parametric design tools, robotic assembly simulation, and full-scale fabrication.', image: '/images/re_hero.jpg', alt: 'Full-scale timber floor demonstrator at TUM' },
+  { slug: 'robotic-fabrication', title: 'Robotic Fabrication in Practice', type: 'Selected fabrication projects', description: 'Path planning and process calibration for urban furniture, lattice roofs, and a pavilion.', image: '/images/dingshu.png', imageViewBox: '0 999 736 501', alt: 'Front view of a robotically printed bench installed outdoors in Dingshu Town' },
+]

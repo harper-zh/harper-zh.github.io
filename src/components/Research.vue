@@ -1,59 +1,23 @@
 <script setup>
-import { useRouter } from 'vue-router'
-
-const router = useRouter()
-
-const contents = [
-  {
-    theme: 'Material Performance',
-    title: 'Light Redistribution in 3D-Printed Thermoplastic Facades',
-    description: 'Automated robotic experiments + machine learning to predict optical behaviour from geometry parameters.',
-    src: '/images/re10.JPG',
-  },
-  {
-    theme: 'Robotic Fabrication',
-    title: 'Timber-Earth Slab: Robotic Assembly & Computational Tools',
-    description: 'Parametric structural integration and robotic construction simulation for hybrid timber-earth floor systems.',
-    src: '/images/re08.jpg',
-  },
-  {
-    theme: 'Robotic Fabrication',
-    title: '3D-Printed Urban Furniture',
-    description: 'Path planning and on-site robotic fabrication of 15 large-scale concrete furniture pieces.',
-    src: '/images/re2.png',
-  },
-
-]
-
-const themeColors = {
-  'Material Performance': 'bg-stone-100 text-stone-600',
-  'Robotic Fabrication': 'bg-zinc-100 text-zinc-600',
-  'Computational Design': 'bg-neutral-100 text-neutral-600',
-}
+import ProjectCards from './ProjectCards.vue'
 </script>
-
 <template>
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
-    <div
-      v-for="(item, index) in contents"
-      :key="index"
-      class="flex flex-col cursor-pointer group border border-gray-100 hover:border-gray-300 transition-all duration-200"
-      @click="router.push(`/research/${index}`)"
-    >
-      <div class="overflow-hidden aspect-video bg-gray-50 rounded-lg">
-        <img
-          :src="item.src"
-          :alt="item.title"
-          class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-        />
-      </div>
-      <div class="flex flex-col gap-2 p-4">
-        <span class="text-xs font-medium px-2 py-1 rounded-full w-fit" :class="themeColors[item.theme]">
-          {{ item.theme }}
-        </span>
-        <p class="font-bold text-sm leading-snug">{{ item.title }}</p>
-        <p class="text-gray-500 text-sm">{{ item.description }}</p>
-      </div>
-    </div>
+  <div class="page-stack">
+    <header class="page-intro"><h1 class="section-size-title">Projects and Publications</h1></header>
+    <section aria-label="Selected projects"><ProjectCards minimal /></section>
+    <section aria-labelledby="publications-title">
+      <h2 id="publications-title">Publications &amp; manuscripts</h2>
+      <ol class="publication-list">
+        <li><p class="eyebrow">eCAADe · 2025</p><h3><a href="https://doi.org/10.52842/conf.ecaade.2025.1.277" target="_blank" rel="noopener">Light Redistribution in Variable 3D-Printed Thermoplastic Geometries: Automated Optics Experiments and Machine Learning</a></h3><p class="muted">Yuan Zhang, Hao Hua</p></li>
+        <li><p class="eyebrow">Frontiers of Architectural Research · 2026</p><h3><a href="https://doi.org/10.1016/j.foar.2025.11.002" target="_blank" rel="noopener">Prefabricated Lightweight Construction with Post-tensioning: A Conceptual Design Prototype of 3D-Printed Polymer Slab System</a></h3><p class="muted">Yizhuo Liu, Yuan Zhang, Hao Hua</p></li>
+        <li><p class="eyebrow">Manuscript submitted to Virtual and Physical Prototyping · Project overview</p><h3><RouterLink to="/projects/programmable-transparency">Programmable Anisotropic Transparency: Optical Characterization of 3D-Printed PCTG Panels through Automated Batch Measurement and Machine Learning</RouterLink></h3><p class="muted">Yuan Zhang, Hao Hua</p></li>
+      </ol>
+    </section>
   </div>
 </template>
+
+<style scoped>
+.page-intro, .publication-list h3 { max-width: none; }
+.publication-list h3 a { text-decoration: underline; text-decoration-color: #bbb; text-underline-offset: 4px; }
+.publication-list h3 a:hover { text-decoration-color: currentColor; }
+</style>

@@ -1,44 +1,30 @@
 <script setup>
-import { computed } from 'vue'
-import { RouterView, useRoute } from 'vue-router'
-import NavBar from './components/NavBar.vue';
-
+import NavBar from './components/NavBar.vue'
+import 'primeicons/primeicons.css'
+import { useRoute } from 'vue-router'
 const route = useRoute()
-const isHome = computed(() => route.name === 'about' || route.path === '/')
+const fabrication = import.meta.env.MODE === 'fabrication'
 </script>
-
 <template>
-  <div class="site-wrapper">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-shell" :class="{ 'reference-home': fabrication && route.path === '/' }">
     <NavBar />
-    <main :class="['page-content', { 'home-layout': isHome }]">
-      <RouterView />
-    </main>
+    <main id="main-content" tabindex="-1"><RouterView /></main>
+    <footer class="site-footer">
+      <span>Yuan Zhang</span>
+      <div class="inline-links">
+        <a class="footer-icon" href="mailto:31415926harper@gmail.com" aria-label="Email Yuan Zhang" title="Email"><i class="pi pi-envelope" aria-hidden="true"></i></a>
+        <a class="footer-icon" href="https://www.linkedin.com/in/yuan-zhang-769104306" target="_blank" rel="noopener" aria-label="Yuan Zhang on LinkedIn" title="LinkedIn"><i class="pi pi-linkedin" aria-hidden="true"></i></a>
+        <RouterLink to="/cv">CV</RouterLink>
+      </div>
+    </footer>
   </div>
 </template>
 
 <style scoped>
-.site-wrapper {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  margin-top: 3rem;
-
-}
-
-.page-content {
-  width: 80vw;
-  margin: 0 auto;
-  padding: 2rem 0;
-}
-
-.home-layout {
-  flex: 1;
-  display: flex;
-  align-items: center;
-}
-
-.home-layout :deep(.aboutme-root),
-.home-layout :deep(.about-me-root) {
-  margin-top: 0;
-}
+.footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; font-size: 15px; border-radius: 4px; }
+.footer-icon:hover { background: #f0f0f0; }
+.site-footer { align-items: center; }
+.reference-home main { padding: 0; }
+.reference-home .site-footer { margin-top: 64px; min-height: 56px; padding: 16px 0; align-items: center; font-size: 11.5px; color: #8a8a8a; }
 </style>

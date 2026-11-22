@@ -1,19 +1,38 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import AboutMe from '@/components/AboutMe.vue'
+import FabricationHome from '@/components/FabricationHome.vue'
 import Research from '@/components/Research.vue'
 import ResearchDetail from '@/components/ResearchDetail.vue'
-import Dev from '@/components/Dev.vue'
-import Others from '@/components/Others.vue'
+import ResearchInterests from '@/components/ResearchInterests.vue'
+import CvView from '@/components/CvView.vue'
+import { projects } from '@/data/projects'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    { path: '/', name: 'about', component: AboutMe },
-    { path: '/research', name: 'research', component: Research },
-    { path: '/research/:id', name: 'research-detail', component: ResearchDetail },
-    { path: '/dev', name: 'dev', component: Dev },
-
+    { path: '/', name: 'home', component: import.meta.env.MODE === 'fabrication' ? FabricationHome : AboutMe, meta: { title: 'Yuan Zhang — Computational Design & Fabrication' } },
+    { path: '/projects', name: 'projects', component: Research, meta: { title: 'Projects and Publications — Yuan Zhang' } },
+    { path: '/projects/:slug', name: 'project', component: ResearchDetail },
+    import.meta.env.MODE === 'fabrication'
+      ? { path: '/research-interests', redirect: '/#research-interests' }
+      : { path: '/research-interests', component: ResearchInterests, meta: { title: 'Research Interests — Yuan Zhang' } },
+    { path: '/cv', component: CvView, meta: { title: 'CV — Yuan Zhang' } },
+    { path: '/research', redirect: '/projects' },
+    { path: '/research/:id', redirect: to => /^\d$/.test(to.params.id) && projects[Number(to.params.id)] ? '/projects/' + projects[Number(to.params.id)].slug : '/projects' },
+    { path: '/dev', redirect: '/projects' },
+    { path: '/:pathMatch(.*)*', redirect: '/projects' },
   ],
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition
+    if (to.hash) return { el: to.hash }
+    return { top: 0 }
+  },
 })
-
+router.beforeEach(to => {
+  if (to.name === 'project' && !projects.some(project => project.slug === to.params.slug)) return '/projects'
+})
+router.afterEach(to => {
+  const project = projects.find(project => project.slug === to.params.slug)
+  document.title = project ? project.title + ' — Yuan Zhang' : to.meta.title || 'Yuan Zhang'
+})
 export default router
