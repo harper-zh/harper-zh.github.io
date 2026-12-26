@@ -1,10 +1,10 @@
 <script setup>
-import { projects } from '@/data/projects'
+import { fabricationProjects } from '@/data/projects'
 defineProps({ minimal: Boolean })
 </script>
 <template>
   <div class="project-grid">
-    <RouterLink v-for="(project, index) in projects" :key="project.slug" :to="'/projects/' + project.slug" class="project-card" :class="{ featured: index === 0 }">
+    <RouterLink v-for="(project, index) in fabricationProjects" :key="project.slug" :to="'/projects/' + project.slug" class="project-card" :class="{ featured: index === 0 }">
       <svg v-if="project.imageViewBox" class="project-cover" :viewBox="project.imageViewBox" preserveAspectRatio="xMidYMax slice" role="img" :aria-label="project.alt">
         <image :href="project.image" width="1500" height="1500" />
       </svg>

@@ -1,10 +1,18 @@
 <script setup>
+import OrientationCard from './OrientationCard.vue'
 import ProjectCards from './ProjectCards.vue'
 </script>
 <template>
   <div class="page-stack">
     <header class="page-intro"><h1 class="section-size-title">Projects and Publications</h1></header>
-    <section aria-label="Selected projects"><ProjectCards minimal /></section>
+    <section>
+      <h2 class="section-heading">Human–Computer Interaction</h2>
+      <OrientationCard />
+    </section>
+    <section>
+      <h2 class="section-heading">Computational Design &amp; Digital Fabrication</h2>
+      <ProjectCards minimal />
+    </section>
     <section aria-labelledby="publications-title">
       <h2 id="publications-title">Publications &amp; manuscripts</h2>
       <ol class="publication-list">
