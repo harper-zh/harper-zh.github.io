@@ -1,4 +1,5 @@
 <script setup>
+import GalleryControls from './GalleryControls.vue'
 import { ref } from 'vue'
 const projects = [
   {
@@ -33,7 +34,6 @@ function step(index, delta) {
     <header class="project-header">
       <h1>Robotic Fabrication in Practice</h1>
       <p class="project-subtitle">Technical contributions in path planning, motion simulation, and process calibration.</p>
-      <div class="project-meta"><span>Selected fabrication projects</span></div>
     </header>
     <section v-for="(project, index) in projects" :key="project.title" class="project-section fabrication-section">
       <h2>{{ project.title }}</h2>
@@ -41,14 +41,15 @@ function step(index, delta) {
         <div><p>{{ project.contribution }}</p><p class="muted">{{ project.outcome }}</p></div>
         <figure>
           <img :src="'/images/' + project.images[activeImages[index]]" :alt="project.captions[activeImages[index]]" loading="lazy" />
-          <figcaption>{{ project.captions[activeImages[index]] }}</figcaption>
-          <div v-if="project.images.length > 1" class="gallery-controls">
-            <button @click="step(index, -1)" :aria-label="'Previous image: ' + project.title">←</button>
-            <span aria-live="polite">{{ activeImages[index] + 1 }} / {{ project.images.length }}</span>
-            <button @click="step(index, 1)" :aria-label="'Next image: ' + project.title">→</button>
-          </div>
+          <GalleryControls v-if="project.images.length > 1" class="image-pager"
+            :index="activeImages[index]" :count="project.images.length" :label="project.title"
+            @step="step(index, $event)" />
         </figure>
       </div>
     </section>
   </article>
 </template>
+
+<style scoped>
+.image-pager { margin-top: 14px; }
+</style>

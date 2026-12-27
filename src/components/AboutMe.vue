@@ -1,256 +1,169 @@
 <script setup>
-import OrientationCard from './OrientationCard.vue'
+import { orientation as project } from '@/data/projects'
+import { EnvelopeIcon } from '@heroicons/vue/24/outline'
 </script>
 
 <template>
-  <div class="fabrication-home">
-    <section class="hero" aria-labelledby="intro-title">
-      <img class="photo" src="/images/avatar.jpg" alt="Portrait of Yuan Zhang" />
+  <div class="home">
+    <header>
+      <div class="portrait-frame">
+        <img src="/images/avatar.jpg" alt="Yuan Zhang" />
+      </div>
       <div>
-        <h1 id="intro-title">Hi, I’m Yuan Zhang.</h1>
-        <p class="lead">My research interests lie in human–computer interaction, particularly in how people and AI can think and create together.</p>
-        <p class="meta">I am interested in designing interactive systems that support people in developing their own ideas and shaping the creative process, while preserving their agency as AI takes on a more active role in their work.</p>
-        <div class="actions">
-          <span class="status">Seeking PhD · Fall 2027 / Spring 2028</span>
-          <div class="icons">
-            <a href="mailto:31415926harper@gmail.com" aria-label="Email Yuan Zhang" title="Email"><i
-                class="pi pi-envelope" aria-hidden="true"></i></a>
-            <a href="https://www.linkedin.com/in/yuan-zhang-769104306" target="_blank" rel="noopener"
-              aria-label="Yuan Zhang on LinkedIn" title="LinkedIn"><i class="pi pi-linkedin" aria-hidden="true"></i></a>
-          </div>
+        <h1>Hi, I’m Yuan Zhang.</h1>
+        <p>I study how people and AI can think and create together. I design tools that help people develop their own ideas and stay in control of the creative process.</p>
+        <p class="availability">
+          <span class="status-dot" aria-hidden="true" />
+          Seeking PhD opportunities for Fall 2027 or Spring 2028.
+        </p>
+        <div class="contact-row" aria-label="Contact">
+          <a class="icon-button" href="mailto:31415926harper@gmail.com" aria-label="Email Yuan Zhang" title="Email">
+            <EnvelopeIcon aria-hidden="true" />
+          </a>
+          <a class="icon-button" href="https://www.linkedin.com/in/yuan-zhang-769104306" target="_blank" rel="noopener" aria-label="Yuan Zhang on LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </a>
         </div>
       </div>
+    </header>
+
+    <section id="research-interests">
+      <h2>Research interests</h2>
+      <p>Evolving intent, shared understanding, and interactive representations.</p>
     </section>
 
-    <section id="research-interests" aria-labelledby="home-interests">
-      <div class="section-head">
-        <h2 id="home-interests">Research interests</h2>
-      </div>
-      <div class="pillars">
-        <article class="pillar">
-          <h3>Evolving intent</h3>
-          <p>How can tools help people articulate and revise their goals as they explore alternatives?</p>
-        </article>
-        <article class="pillar">
-          <h3>Shared understanding</h3>
-          <p>How can people recognize when an AI system has interpreted their intentions differently and resolve the mismatch?</p>
-        </article>
-        <article class="pillar">
-          <h3>Interactive representations</h3>
-          <p>How can people use visual representations to compare alternatives, revisit decisions, and change the course of their work?</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="additional">
+    <section>
       <h2>Current research</h2>
-      <OrientationCard home />
+      <RouterLink :to="project.path" class="editorial-row">
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.description }}</p>
+      </RouterLink>
     </section>
 
-    <section class="additional">
-      <h2>Design background</h2>
-      <p>My background in architecture continues to shape how I approach human–computer interaction. Through sketching and spatial design, I learned to pay attention to how people perceive, inhabit, and transform their environments. I also came to understand design as a way of thinking, where ideas emerge and evolve through the act of making.</p>
-      <p>These experiences inform how I think about interactive systems today, particularly how the environments and tools we create shape the ways people think and work.</p>
-      <div class="gallery" role="group" aria-label="Exploring Spatial Experiences">
-        <a href="/images/rendering.jpg"><img loading="lazy" src="/images/renderings.png" alt="Visual Architecture" /></a>
-        <a href="/images/house.png"><img loading="lazy" src="/images/houses.png" alt="Social Rental Housing Design" /></a>
-        <a href="/images/city1.jpg"><img loading="lazy" src="/images/city1s.jpg" alt="Zhong Lanli Historic District Design with Cheng Jiangwen" /></a>
-        <a href="/images/virtual.png"><img loading="lazy" src="/images/virtuals.png" alt="Virtual Space" /></a>
-      </div>
+    <section>
+      <h2><RouterLink to="/design" class="heading-link">Design archive</RouterLink></h2>
+      <p>Architectural design and sketching have shaped how I think. Both taught me to observe how people behave, how their surroundings influence what they do, and how they reshape those surroundings in turn. I’ve also learned that ideas often take shape in the act of making.</p>
     </section>
   </div>
 </template>
 
 <style scoped>
-.fabrication-home {
-  line-height: 1.6;
-}
+.home { max-width: 960px; margin: auto; }
+header, section { display: grid; grid-template-columns: 23% 1fr; gap: 6%; align-items: baseline; padding: 38px 0; }
+header { align-items: center; padding: 56px 0; }
 
-.hero {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 44px;
-  padding: 48px 0 56px;
-  align-items: start;
+.portrait-frame {
+  width: 100%;
+  max-width: 178px;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--color-background-mute);
 }
-
-.photo {
-  width: 200px;
-  height: 250px;
-  border-radius: 3px;
+.portrait-frame img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  filter: grayscale(1);
+  transition: filter 0.45s var(--ease-out), transform 0.55s var(--ease-out);
+}
+.portrait-frame:hover img {
+  filter: grayscale(0);
+  transform: scale(1.025);
 }
 
-.hero h1 {
-  margin: 0 0 12px;
-  font-size: 30px;
-  line-height: 1.2;
-  letter-spacing: -.01em;
-}
+section { border-top: 1px solid var(--line); }
+p { max-width: 62ch; }
+h1 { margin-bottom: 18px; }
+h3 { margin-bottom: 8px; }
 
-.lead,
-.meta {
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.lead {
-  margin: 0 0 14px;
-}
-
-.meta {
-  margin: 0 0 20px;
-  color: #505050;
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.status {
+.availability {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
+  gap: 10px;
+  margin-top: 18px;
+  color: #16221e;
   font-weight: 700;
-  color: #286942;
-  background: #eef6f1;
-  border: 1px solid #cfe5d8;
-  border-radius: 999px;
-  padding: 5px 13px 5px 11px;
 }
-
-.status::before {
-  content: '';
-  flex-shrink: 0;
+.status-dot {
+  position: relative;
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #286942;
-  animation: pulse 2.4s infinite;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.status-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  opacity: 0;
+  animation: pulse-ring 2.8s var(--ease-out) infinite;
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.7); opacity: 0.6; }
+  75%, 100% { transform: scale(1.9); opacity: 0; }
 }
 
-@keyframes pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(47, 125, 79, .45);
-  }
-
-  70% {
-    box-shadow: 0 0 0 7px rgba(47, 125, 79, 0);
-  }
-
-  100% {
-    box-shadow: 0 0 0 0 rgba(47, 125, 79, 0);
-  }
-}
-
-.icons {
+.contact-row {
   display: flex;
+  align-items: center;
   gap: 10px;
+  margin-top: 16px;
+}
+.contact-row .icon-button {
+  width: 38px;
+  height: 38px;
+  transition: background 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+.contact-row .icon-button:hover {
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+.contact-row .icon-button svg {
+  width: 17px;
+  height: 17px;
 }
 
-.icons a {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
+.editorial-row {
+  display: block;
+  padding: 12px 16px;
+  margin: -12px -16px;
   border-radius: 4px;
-  font-size: 15px;
+  border-left: 2px solid transparent;
+  transition: background 0.22s var(--ease-out), border-color 0.22s var(--ease-out);
+}
+.editorial-row:hover {
+  background: var(--surface-hover);
+  border-left-color: var(--accent);
+  text-decoration: none;
+}
+.editorial-row h3 {
+  color: var(--accent);
+  transition: color 0.2s var(--ease-out);
+}
+.editorial-row:hover h3 {
+  text-decoration: underline;
 }
 
-.icons a:hover {
-  background: #f0f0f0;
+.heading-link {
+  color: var(--accent);
+}
+.heading-link:hover {
+  text-decoration: underline;
 }
 
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.section-head h2 {
-  font-size: 17px;
-}
-
-.section-head a {
-  font-size: 12.5px;
-}
-
-.section-head a:hover {
-  color: #666;
-}
-
-.pillars {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.pillar {
-  background: #f8f8f6;
-  border: 1px solid #e6e6e6;
-  border-radius: 4px;
-  padding: 20px 20px 22px;
-}
-
-.pillar h3 {
-  margin: 0 0 8px;
-  font-size: 16px;
-}
-
-.pillar p {
-  font-size: 13.5px;
-  color: #666;
-  line-height: 1.6;
-}
-
-.additional { margin-top: 48px; }
-.additional h2 { font-size: 17px; margin-bottom: 16px; }
-.additional > p { max-width: 80ch; margin-bottom: 16px; }
-.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
-.gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
-
-@media (max-width: 900px) {
-  .pillars { grid-template-columns: 1fr; }
-  .gallery { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 760px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 32px 0 40px;
-    align-items: start;
-  }
-
-  .photo {
-    width: 132px;
-    height: 165px;
-  }
-
-  .hero h1 {
-    font-size: 26px;
-  }
-
-  .pillars {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .section-head {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .status::before {
-    animation: none;
-  }
+@media(max-width: 740px) {
+  header, section { display: block; padding: 28px 0; }
+  .portrait-frame { width: 96px; margin-bottom: 20px; }
+  h2 { margin-bottom: 14px; }
+  .editorial-row { padding: 10px 12px; margin: -10px -12px; }
 }
 </style>

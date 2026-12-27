@@ -1,21 +1,24 @@
 <script setup>
 import { orientation as project } from '@/data/projects'
-defineProps({ home: Boolean })
 </script>
 
 <template>
-  <article>
-    <p class="eyebrow">{{ project.type }}</p>
-    <h3><RouterLink :to="project.path">{{ project.title }}</RouterLink></h3>
-    <p class="muted">{{ home ? project.introduction : project.description }}</p>
-    <RouterLink class="text-link" :to="project.path">Explore the research →</RouterLink>
-  </article>
+  <RouterLink :to="project.path">
+    <img src="/dimensions.svg" alt="" />
+    <div>
+      <h3>{{ project.title }}</h3>
+      <p>{{ project.type }}</p>
+    </div>
+  </RouterLink>
 </template>
 
 <style scoped>
-article { border-block: 1px solid var(--line); padding: 20px 0; }
-.eyebrow { color: #286942; font-weight: 600; }
-h3 { font-size: 18px; }
-h3 a:hover { text-decoration: underline; }
-.muted { max-width: 80ch; margin: 8px 0 12px; }
+a { display: grid; grid-template-columns: 32% 1fr; gap: 5%; align-items: center; }
+a:hover { text-decoration: none; }
+a:hover h3 { text-decoration: underline; }
+p { margin-top: 8px; }
+@media(max-width:640px) {
+  a { display: block; }
+  img { margin-bottom: 16px; }
+}
 </style>

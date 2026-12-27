@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" font-family="Arial,sans-serif" text-anchor="middle" fill="#233b34">
+  <defs><clipPath id="disk"><circle cx="220" cy="220" r="204"/></clipPath></defs>
+  <g clip-path="url(#disk)">
+    <path fill="#eaf0eb" d="M0 0H440V184H0Z"/>
+    <path fill="#f5f3ed" d="M0 184H220V440H0Z"/>
+    <path fill="#eff2f5" d="M220 184H440V440H220Z"/>
+    <path stroke="#c9d2cd" fill="none" d="M0 184H440M220 184V440"/>
+  </g>
+  <circle cx="220" cy="220" r="204" stroke="#c9d2cd" fill="none"/>
+  <path stroke="#66746f" stroke-width="2" d="M440 220H508M500 212L508 220L500 228" fill="none"/>
+  <rect x="525" y="115" width="160" height="205" rx="5" fill="white" stroke="#b8c4bd"/>
+  <g font-size="20" font-weight="bold">
+    <text x="220" y="80">Intent</text>
+    <text x="122" y="234" font-size="17">Understanding<tspan x="122" dy="23">&amp; Commitment</tspan></text>
+    <text x="315" y="246">Task State</text>
+    <text x="605" y="173">Artifact</text>
+  </g>
+  <g fill="#395d94"><circle cx="185" cy="121" r="8"/><circle cx="255" cy="121" r="8"/><circle cx="311" cy="300" r="8"/></g>
+  <g fill="#ae522c"><circle cx="220" cy="121" r="8"/><circle cx="220" cy="121" r="13" fill="none" stroke="#ae522c" stroke-width="2"/></g>
+  <g stroke="#849089" stroke-width="2" fill="white"><circle cx="108" cy="300" r="8"/><circle cx="142" cy="300" r="8"/><circle cx="277" cy="300" r="8"/></g>
+  <g stroke-width="7" stroke-linecap="round"><path stroke="#c4cdc8" d="M554 209H656"/><path stroke="#ae522c" d="M554 236H643"/><path stroke="#395d94" d="M554 263H624"/></g>
+</svg>

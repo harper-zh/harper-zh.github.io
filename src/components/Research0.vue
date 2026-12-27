@@ -11,15 +11,15 @@
       <h2>My contributions</h2>
       <div class="contribution-row">
         <div><h3>Parametric tools</h3><p class="muted">I contributed to parametric design and a structural integration tool for timber floor frameworks, using Python to support structural integration and visualize construction sequences.</p></div>
-        <figure><img :src="'/images/re01.png'" alt="Parametric timber framework and structural integration workflow" loading="lazy" /><figcaption>Parametric design and structural integration.</figcaption></figure>
+        <figure><img :src="'/images/re01.png'" alt="Parametric timber framework and structural integration workflow" loading="lazy" /></figure>
       </div>
       <div class="contribution-row">
         <div><h3>Robotic simulation</h3><p class="muted">I modeled construction environments and simulated robotic motion and assembly in Rhino using COMPAS and ROS, connecting design decisions with fabrication constraints.</p></div>
-        <figure><img :src="'/images/re03.png'" alt="Simulation of robotic timber assembly" loading="lazy" /><figcaption>Construction environment and assembly simulation.</figcaption></figure>
+        <figure><img :src="'/images/re03.png'" alt="Simulation of robotic timber assembly" loading="lazy" /></figure>
       </div>
       <div class="contribution-row">
         <div><h3>Full-scale fabrication</h3><p class="muted">I participated in the on-site robotic fabrication and validation of two timber floor slabs, each measuring 6 × 2 m.</p></div>
-        <figure><img :src="'/images/re08.jpg'" alt="Detail of the built timber floor system" loading="lazy" /><figcaption>Built floor detail.</figcaption></figure>
+        <figure><img :src="'/images/re08.jpg'" alt="Detail of the built timber floor system" loading="lazy" /></figure>
       </div>
     </section>
   </article>

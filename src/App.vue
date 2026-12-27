@@ -1,29 +1,71 @@
 <script setup>
+import { onMounted, onUnmounted, ref } from 'vue'
 import NavBar from './components/NavBar.vue'
 import 'primeicons/primeicons.css'
 import { useRoute } from 'vue-router'
+
 const route = useRoute()
+const scrollProgress = ref(0)
+const showProgress = ref(false)
+
+function updateScroll() {
+  const doc = document.documentElement
+  const max = doc.scrollHeight - doc.clientHeight
+  if (max <= 120) {
+    showProgress.value = false
+    scrollProgress.value = 0
+    return
+  }
+  showProgress.value = window.scrollY > 24
+  scrollProgress.value = Math.min(1, Math.max(0, window.scrollY / max))
+}
+
+onMounted(() => {
+  updateScroll()
+  window.addEventListener('scroll', updateScroll, { passive: true })
+  window.addEventListener('resize', updateScroll, { passive: true })
+})
+onUnmounted(() => {
+  window.removeEventListener('scroll', updateScroll)
+  window.removeEventListener('resize', updateScroll)
+})
 </script>
+
 <template>
+  <div
+    v-show="showProgress"
+    class="scroll-progress"
+    :style="{ transform: `scaleX(${scrollProgress})` }"
+    aria-hidden="true"
+  />
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="site-shell" :class="{ 'reference-home': route.path === '/' }">
     <NavBar />
-    <main id="main-content" tabindex="-1"><RouterView /></main>
+    <main id="main-content" tabindex="-1">
+      <RouterView v-slot="{ Component }">
+        <Transition name="page" mode="out-in">
+          <component :is="Component" :key="route.path" />
+        </Transition>
+      </RouterView>
+    </main>
     <footer class="site-footer">
-      <span>{{ route.path === '/' ? 'Contact' : 'Yuan Zhang' }}</span>
+      <span class="footer-label">{{ route.path === '/' ? 'Contact' : 'Yuan Zhang' }}</span>
       <div class="inline-links">
-        <a class="footer-icon" href="mailto:31415926harper@gmail.com" aria-label="Email Yuan Zhang" title="Email"><i class="pi pi-envelope" aria-hidden="true"></i></a>
-        <a class="footer-icon" href="https://www.linkedin.com/in/yuan-zhang-769104306" target="_blank" rel="noopener" aria-label="Yuan Zhang on LinkedIn" title="LinkedIn"><i class="pi pi-linkedin" aria-hidden="true"></i></a>
-        <RouterLink to="/cv">CV</RouterLink>
+        <a href="mailto:31415926harper@gmail.com" aria-label="Email Yuan Zhang" title="Email">Email</a>
+        <a
+          href="https://www.linkedin.com/in/yuan-zhang-769104306"
+          target="_blank"
+          rel="noopener"
+          aria-label="Yuan Zhang on LinkedIn"
+          title="LinkedIn"
+        >LinkedIn</a>
       </div>
     </footer>
   </div>
 </template>
 
 <style scoped>
-.footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; font-size: 15px; border-radius: 4px; }
-.footer-icon:hover { background: #f0f0f0; }
-.site-footer { align-items: center; }
-.reference-home main { padding: 0; }
-.reference-home .site-footer { margin-top: 64px; min-height: 56px; padding: 16px 0; align-items: center; font-size: 11.5px; color: #666; }
+.footer-label {
+  color: #505b55;
+}
 </style>

@@ -6,17 +6,19 @@ export const fabricationProjects = [
 
 export const orientation = {
   slug: 'maintaining-orientation',
+  image: '/dimensions.svg',
   get path() { return '/projects/' + this.slug },
   title: 'Maintaining Orientation in Human–AI Co-Creation',
-  type: 'Independent research · In progress',
-  description: 'An early prototype for tracking what people request, what AI proposes, and which decisions still guide the work.',
-  introduction: 'I can follow every turn of a conversation with AI and still lose track of what we decided. I’m building a prototype to explore how people can revisit decisions, check how AI interpreted their intentions, and pick up where they left off.',
-  context: 'In an early test, I used AI to plan a guitar tutoring app. I wanted the app to teach me progressively, listen to my playing, and assign exercises. Later, I said I’d like live voice feedback if it was feasible.',
-  records: [
-    { label: 'Early prototype', rows: [["Recorded feature scope", "Live voice feedback."], ["Missing from the scope", "Progressive instruction, listening to my playing, and assigning exercises."]] },
-    { label: 'Manual review', rows: [["Requested", "Teach me progressively, listen to my playing, and assign exercises."], ["Preferred if feasible", "Give me live voice feedback."], ["Still open", "Can live voice feedback be implemented?"]] },
+  type: 'Independent research · Ongoing',
+  description: 'How can people stay oriented as goals and decisions evolve over a long collaboration with AI?',
+  introduction: 'During extended collaboration with AI, people may find each individual exchange understandable and productive, yet gradually lose their sense of direction. As ideas, alternatives, and decisions accumulate, it becomes increasingly difficult to understand where the work stands, how it arrived there, and where to go next.',
+  questions: [
+    'When and how do people lose their sense of direction during extended creative work with AI?',
+    'What should a system make visible to help people stay oriented and maintain common ground with AI?',
+    'How do different ways of organizing and interacting with this information help people regain their bearings and correct misunderstandings?',
   ],
-  caption: 'Paraphrased from an early prototype test. The manual review shows my interpretation of the exchange.',
+  model: 'I track three dimensions of collaboration as a project unfolds. A change in intent can shape the next draft, and reviewing that draft can prompt people to rethink their goals.',
+  ongoing: 'I’m developing a prototype that lets people inspect and edit a record of their collaboration with AI. I plan to compare how different layouts help people resume work and spot misunderstandings.',
 }
 
 export const projects = [...fabricationProjects, orientation]

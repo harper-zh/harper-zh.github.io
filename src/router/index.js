@@ -8,6 +8,7 @@ import { projects } from '@/data/projects'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    { path: '/design', component: () => import('@/components/DesignArchive.vue'), meta: { title: 'Design archive — Yuan Zhang' } },
     { path: '/', name: 'home', component: AboutMe, meta: { title: 'Yuan Zhang — Human–Computer Interaction' } },
     { path: '/projects', name: 'projects', component: Research, meta: { title: 'Projects and Publications — Yuan Zhang' } },
     { path: '/projects/:slug', name: 'project', component: ResearchDetail },

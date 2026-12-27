@@ -122,16 +122,12 @@ const models = [
   max-width: none;
 }
 
-.project-subtitle {
-  font-size: 14px;
-}
 
 .project-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 32px;
   margin-top: 18px;
-  font-size: 12px;
   color: #676767;
 }
 

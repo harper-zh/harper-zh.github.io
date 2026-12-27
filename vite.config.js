@@ -11,23 +11,20 @@ import { orientation } from './src/data/projects.js'
 export default defineConfig({
   plugins: [
     {
-      name: 'static-orientation-case',
+      name: 'static-orientation',
       enforce: 'post',
       generateBundle(_, bundle) {
-        // Keep both records readable on a direct visit without JavaScript.
-        const { title, description, context, records, caption, path } = orientation
-        const review = records.map(({ label, rows }) =>
-          `<h2>${label}</h2><dl>${rows.map(([key, value]) =>
-            `<dt><strong>${key}</strong></dt><dd>${value}</dd>`
-          ).join('')}</dl>`
-        ).join('')
+        const { title, description, type, introduction, questions, model, ongoing, path } = orientation
         const source = bundle['index.html'].source
           .replace(/name="description" content="([^"]+)"/, `name="description" data-default="$1" content="${description}"`)
           .replaceAll('Yuan Zhang — Human–Computer Interaction', title + ' — Yuan Zhang')
           .replace(/property="og:description" content="[^"]+"/, `property="og:description" content="${description}"`)
           .replace('<div id="app"></div>', `<div id="app"></div>
-            <noscript><main class="site-shell"><h1>${title}</h1><p>${context}</p>
-            ${review}<p>${caption}</p></main></noscript>`)
+            <noscript><main class="site-shell"><small>${type}</small><h1>${title}</h1><p>${introduction}</p>
+            <h2>Research questions</h2><ol>${questions.map(q => `<li>${q}</li>`).join('')}</ol>
+            <h2>Conceptual model</h2><p>${model}</p>
+            <img src="/dimensions.svg" alt="Three dimensions of collaboration">
+            <h2>Ongoing work</h2><p>${ongoing}</p></main></noscript>`)
         this.emitFile({ type: 'asset', fileName: path.slice(1) + '/index.html', source })
       },
     },
