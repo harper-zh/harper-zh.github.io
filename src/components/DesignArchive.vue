@@ -9,9 +9,14 @@ const works = [
   { file: 'house.png', title: 'Social Rental Housing Design' },
   { file: 'pav.png', title: 'Computational Design and Fabrication', partner: 'Kong Xingqi' },
 ]
+function preview(file, width) {
+  return '/images/previews/' + file.split('.')[0] + '-' + width + '.webp'
+}
 const index = ref(0)
 const lightboxOpen = ref(false)
 const current = computed(() => works[index.value])
+const sources = computed(() => [480, 960, 1920]
+  .map(width => preview(current.value.file, width) + ' ' + width + 'w').join(', '))
 
 function step(delta) {
   index.value = (index.value + delta + works.length) % works.length
@@ -53,7 +58,13 @@ onUnmounted(() => window.removeEventListener('keydown', navigate))
             :aria-label="`Zoom ${current.title}`"
             @click="lightboxOpen = true"
           >
-            <img :src="'/images/' + current.file" :alt="current.title" />
+            <img
+              :src="preview(current.file, 960)"
+              :srcset="sources"
+              sizes="(max-width: 1090px) 88vw, 960px"
+              width="1920" :height="current.file === 'city1.jpg' ? 982 : 960"
+              fetchpriority="high" :alt="current.title"
+            />
           </button>
         </Transition>
       </div>
@@ -67,7 +78,7 @@ onUnmounted(() => window.removeEventListener('keydown', navigate))
       </div>
     </figure>
 
-    <div class="thumbs" role="tablist" aria-label="Select work">
+    <div class="thumbs" role="group" aria-label="Select work">
       <button
         v-for="(work, i) in works"
         :key="work.file"
@@ -75,10 +86,10 @@ onUnmounted(() => window.removeEventListener('keydown', navigate))
         class="thumb-btn"
         :class="{ active: i === index }"
         :aria-label="`Show ${work.title}`"
-        :aria-selected="i === index"
+        :aria-pressed="i === index"
         @click="index = i"
       >
-        <img :src="'/images/' + work.file" :alt="work.title" loading="lazy" />
+        <img :src="preview(work.file, 480)" alt="" loading="lazy" decoding="async" />
         <span class="thumb-label">{{ work.title }}</span>
       </button>
     </div>
@@ -95,6 +106,7 @@ onUnmounted(() => window.removeEventListener('keydown', navigate))
 
     <ImageLightbox
       :open="lightboxOpen"
+      :preview="preview(current.file, 960)"
       :src="'/images/' + current.file"
       :alt="current.title"
       :caption="current.partner ? `${current.title} · With ${current.partner}` : current.title"

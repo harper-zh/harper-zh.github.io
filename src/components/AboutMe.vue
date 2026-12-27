@@ -7,11 +7,11 @@ import { EnvelopeIcon } from '@heroicons/vue/24/outline'
   <div class="home">
     <header>
       <div class="portrait-frame">
-        <img src="/images/avatar.jpg" alt="Yuan Zhang" />
+        <img src="/images/previews/avatar-480.webp" fetchpriority="high" alt="Yuan Zhang" />
       </div>
       <div>
         <h1>Hi, I’m Yuan Zhang.</h1>
-        <p>I study how people and AI can think and create together. I design tools that help people develop their own ideas and stay in control of the creative process.</p>
+        <p>My research interests lie in human–computer interaction, particularly in how people and AI can think and create together. I’m interested in designing interactive systems that support people in developing their own ideas and actively shaping the creative process, while preserving human agency as AI takes on an increasingly active role.</p>
         <p class="availability">
           <span class="status-dot" aria-hidden="true" />
           Seeking PhD opportunities for Fall 2027 or Spring 2028.
@@ -33,14 +33,14 @@ import { EnvelopeIcon } from '@heroicons/vue/24/outline'
 
     <section id="research-interests">
       <h2>Research interests</h2>
-      <p>Evolving intent, shared understanding, and interactive representations.</p>
+      <p>Human–AI Collaboration · Creativity Support Tools · Design Cognition · Interactive Systems</p>
     </section>
 
     <section>
       <h2>Current research</h2>
       <RouterLink :to="project.path" class="editorial-row">
         <h3>{{ project.title }}</h3>
-        <p>{{ project.description }}</p>
+        <p>I’m investigating how people maintain a sense of direction and shared understanding during extended collaboration with AI. I’m developing interactive representations of evolving intentions, interpretations, and task states to explore how people can make sense of and steer their work.</p>
       </RouterLink>
     </section>
 

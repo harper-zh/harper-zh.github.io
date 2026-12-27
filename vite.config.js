@@ -14,7 +14,7 @@ export default defineConfig({
       name: 'static-orientation',
       enforce: 'post',
       generateBundle(_, bundle) {
-        const { title, description, type, introduction, questions, model, ongoing, path } = orientation
+        const { title, description, type, introduction, questions, model, path } = orientation
         const source = bundle['index.html'].source
           .replace(/name="description" content="([^"]+)"/, `name="description" data-default="$1" content="${description}"`)
           .replaceAll('Yuan Zhang — Human–Computer Interaction', title + ' — Yuan Zhang')
@@ -24,7 +24,7 @@ export default defineConfig({
             <h2>Research questions</h2><ol>${questions.map(q => `<li>${q}</li>`).join('')}</ol>
             <h2>Conceptual model</h2><p>${model}</p>
             <img src="/dimensions.svg" alt="Three dimensions of collaboration">
-            <h2>Ongoing work</h2><p>${ongoing}</p></main></noscript>`)
+            </main></noscript>`)
         this.emitFile({ type: 'asset', fileName: path.slice(1) + '/index.html', source })
       },
     },

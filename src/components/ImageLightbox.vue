@@ -1,14 +1,16 @@
 <script setup>
-import { onMounted, onUnmounted, watch } from 'vue'
+import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { XMarkIcon } from '@heroicons/vue/24/outline'
 
 const props = defineProps({
   open: { type: Boolean, required: true },
+  preview: { type: String, default: '' },
   src: { type: String, default: '' },
   alt: { type: String, default: '' },
   caption: { type: String, default: '' },
 })
 const emit = defineEmits(['close'])
+const ready = ref(false)
 
 function onKey(event) {
   if (props.open && event.key === 'Escape') {
@@ -17,6 +19,7 @@ function onKey(event) {
 }
 
 watch(() => props.open, (isOpen) => {
+  if (isOpen) ready.value = false
   document.body.style.overflow = isOpen ? 'hidden' : ''
 })
 
@@ -47,7 +50,8 @@ onUnmounted(() => {
           <XMarkIcon aria-hidden="true" />
         </button>
         <figure class="lightbox-frame" @click.self="emit('close')">
-          <img :src="src" :alt="alt" />
+          <img v-if="preview && !ready" :src="preview" :alt="alt" />
+          <img v-show="!preview || ready" :src="src" :alt="alt" @load="ready = true" />
           <figcaption v-if="caption">{{ caption }}</figcaption>
         </figure>
       </div>

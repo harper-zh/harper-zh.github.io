@@ -1,19 +1,15 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, defineAsyncComponent } from 'vue'
 import { useRoute } from 'vue-router'
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/vue/24/outline'
-import Orientation from './Orientation.vue'
 import { orientation, projects } from '@/data/projects'
-import Research0 from './Research0.vue'
-import Research1 from './Research1.vue'
-import Research2 from './Research2.vue'
 
 const route = useRoute()
 const components = {
-  [orientation.slug]: Orientation,
-  'programmable-transparency': Research1,
-  'timber-floor-systems': Research0,
-  'robotic-fabrication': Research2,
+  [orientation.slug]: defineAsyncComponent(() => import('./Orientation.vue')),
+  'programmable-transparency': defineAsyncComponent(() => import('./Research1.vue')),
+  'timber-floor-systems': defineAsyncComponent(() => import('./Research0.vue')),
+  'robotic-fabrication': defineAsyncComponent(() => import('./Research2.vue')),
 }
 const ordered = [orientation, ...projects.filter(p => p.slug !== orientation.slug)]
 const current = computed(() => components[route.params.slug])

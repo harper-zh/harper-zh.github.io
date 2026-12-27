@@ -1,7 +1,6 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
 import NavBar from './components/NavBar.vue'
-import 'primeicons/primeicons.css'
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
