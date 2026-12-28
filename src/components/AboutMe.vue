@@ -40,7 +40,7 @@ import { EnvelopeIcon } from '@heroicons/vue/24/outline'
       <h2>Current research</h2>
       <RouterLink :to="project.path" class="editorial-row">
         <h3>{{ project.title }}</h3>
-        <p>I’m investigating how people maintain a sense of direction and shared understanding during extended collaboration with AI. I’m developing interactive representations of evolving intentions, interpretations, and task states to explore how people can make sense of and steer their work.</p>
+        <p>I’m investigating how people maintain a sense of direction and shared understanding during extended collaboration with AI. I’m particularly interested in what aspects of an evolving collaboration should be made visible to people, and how people can interact with these representations to reflect on and steer their work.</p>
       </RouterLink>
     </section>
 

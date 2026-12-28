@@ -14,16 +14,17 @@ export default defineConfig({
       name: 'static-orientation',
       enforce: 'post',
       generateBundle(_, bundle) {
-        const { title, description, type, introduction, questions, model, path } = orientation
+        const { title, description, type, introduction, motivation, questions, model, modelPurpose, exploration, path } = orientation
         const source = bundle['index.html'].source
           .replace(/name="description" content="([^"]+)"/, `name="description" data-default="$1" content="${description}"`)
           .replaceAll('Yuan Zhang — Human–Computer Interaction', title + ' — Yuan Zhang')
           .replace(/property="og:description" content="[^"]+"/, `property="og:description" content="${description}"`)
           .replace('<div id="app"></div>', `<div id="app"></div>
-            <noscript><main class="site-shell"><small>${type}</small><h1>${title}</h1><p>${introduction}</p>
+            <noscript><main class="site-shell"><small>${type}</small><h1>${title}</h1><p>${introduction}</p><p>${motivation}</p>
             <h2>Research questions</h2><ol>${questions.map(q => `<li>${q}</li>`).join('')}</ol>
-            <h2>Conceptual model</h2><p>${model}</p>
+            <h2>Conceptual model</h2><p>${model}</p><p>${modelPurpose}</p>
             <img src="/dimensions.svg" alt="Three dimensions of collaboration">
+            <h2>Design exploration</h2><p>${exploration}</p>
             </main></noscript>`)
         this.emitFile({ type: 'asset', fileName: path.slice(1) + '/index.html', source })
       },

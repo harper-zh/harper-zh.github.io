@@ -11,13 +11,16 @@ export const orientation = {
   title: 'Maintaining Orientation in Human–AI Co-Creation',
   type: 'Independent research · Ongoing',
   description: 'How can people stay oriented as goals and decisions evolve over a long collaboration with AI?',
-  introduction: 'Creative work is an iterative and reflective process in which people develop and revise their intentions through exploration and reflection on emerging outcomes. When working with AI, this process unfolds through successive interactions. People may find each individual exchange understandable and productive, yet gradually lose their sense of direction. As ideas, alternatives, and decisions accumulate, it can become difficult to understand where the work stands, how it arrived there, and what to do next. I explore how making the evolving state of collaboration visible and editable through interactive representations can help people maintain a sense of direction, establish shared understanding with AI, and actively shape the course of their work.',
+  introduction: 'Creative work is an iterative and reflective process in which people develop and revise their intentions through exploration and reflection on emerging outcomes. When working with AI, this process unfolds through successive interactions. People may find each individual exchange understandable and productive, yet gradually lose their sense of direction. As ideas, alternatives, and decisions accumulate, it can become difficult to understand where the work stands, how it arrived there, and what to do next.',
+  motivation: 'Even when AI systems retain extensive contextual information about an ongoing collaboration, people may still struggle to make sense of how their own work has evolved. What aspects of that evolving collaboration should be accessible to people, and how should they be able to interact with them?',
   questions: [
     'When and how do people lose their sense of direction during extended human–AI co-creation?',
-    'What aspects of collaboration should be explicitly represented to help people stay oriented and maintain common ground with AI?',
+    'What aspects of an evolving collaboration do people need to see and understand to stay oriented and maintain common ground with AI?',
     'How do different representations and interaction mechanisms affect people\'s ability to maintain and recover orientation, identify misunderstandings, and resolve them?',
   ],
-  model: 'I model collaboration across three dimensions: Intent, Understanding & Commitment, and Task State. These dimensions evolve through successive interactions and influence the artifacts being created. In turn, reflecting on those artifacts can reshape intentions, understanding, and subsequent actions.',
+  model: 'To investigate these questions, I developed a preliminary conceptual model that describes collaboration across three dimensions: Intent, Understanding & Commitment, and Task State. These dimensions evolve through successive interactions and influence the artifacts being created. In turn, reflecting on those artifacts can reshape intentions, understanding, and subsequent actions.',
+  modelPurpose: 'The model provides a basis for exploring which aspects of collaboration should be made visible to people, how they should be organized, and how people might interact with them.',
+  exploration: 'Building on this model, I am exploring how people might navigate and interact with the evolving state of their collaboration with AI.',
   ongoing: 'I’m developing a prototype that lets people inspect and edit a record of their collaboration with AI. I plan to compare how different layouts help people resume work and spot misunderstandings.',
 }
 
