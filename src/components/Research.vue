@@ -3,6 +3,12 @@ import { ref } from 'vue'
 import { orientation, fabricationProjects } from '@/data/projects'
 import ProjectCards from './ProjectCards.vue'
 
+const semanticReading = {
+  slug: 'semantic-reading',
+  title: 'Semantic Reading for Zotero',
+  type: 'Open-source reading tool · 2026',
+  image: '/images/semantic-reading/syntax.png',
+}
 const publications = [
   {
     id: 'ecaade-2025',
@@ -49,10 +55,10 @@ async function copyCitation(pub) {
 
 <template>
   <div class="index">
-    <h1 class="sr-only">Projects and Publications</h1>
+
     <section>
       <h2>Human–Computer Interaction</h2>
-      <ProjectCards :projects="[orientation]" />
+      <ProjectCards :projects="[orientation, semanticReading]" />
     </section>
     <section>
       <h2>Computational Design &amp; Digital Fabrication</h2>

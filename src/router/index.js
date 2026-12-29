@@ -1,13 +1,13 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import AboutMe from '@/components/AboutMe.vue'
+import HomeView from '@/views/HomeView.vue'
 import { projects } from '@/data/projects'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    { path: '/design', component: () => import('@/components/DesignArchive.vue'), meta: { title: 'Design archive — Yuan Zhang' } },
-    { path: '/', name: 'home', component: AboutMe, meta: { title: 'Yuan Zhang — Human–Computer Interaction' } },
-    { path: '/projects', name: 'projects', component: () => import('@/components/Research.vue'), meta: { title: 'Projects and Publications — Yuan Zhang' } },
+    ...['design', 'projects', 'sketch'].map(id => ({ path: '/' + id, redirect: '/#' + id })),
+    { path: '/', name: 'home', component: HomeView, meta: { title: 'Yuan Zhang — Human–Computer Interaction' } },
+    { path: '/projects/semantic-reading', component: () => import('@/components/SemanticReading.vue'), meta: { title: 'Semantic Reading for Zotero — Yuan Zhang' } },
     { path: '/projects/:slug', name: 'project', component: () => import('@/components/ResearchDetail.vue') },
     { path: '/research-interests', redirect: '/#research-interests' },
     { path: '/cv', component: () => import('@/components/CvView.vue'), meta: { title: 'CV — Yuan Zhang' } },
@@ -18,7 +18,10 @@ const router = createRouter({
   ],
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition
-    if (to.hash) return { el: to.hash }
+    if (to.hash && document.getElementById(to.hash.slice(1))) {
+      const smooth = from.path === '/' && from.matched.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      return { el: to.hash, top: document.querySelector('.site-header').offsetHeight, behavior: smooth ? 'smooth' : 'instant' }
+    }
     return { top: 0 }
   },
 })

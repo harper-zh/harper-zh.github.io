@@ -1,10 +1,9 @@
 <script setup>
-import { orientation as project } from '@/data/projects'
-import { EnvelopeIcon } from '@heroicons/vue/24/outline'
+import { EnvelopeIcon, ArrowDownTrayIcon } from '@heroicons/vue/24/outline'
 </script>
 
 <template>
-  <div class="home">
+  <div class="home" id="home">
     <header>
       <div class="portrait-frame">
         <img src="/images/previews/avatar-480.webp" fetchpriority="high" alt="Yuan Zhang" />
@@ -27,6 +26,9 @@ import { EnvelopeIcon } from '@heroicons/vue/24/outline'
               <circle cx="4" cy="4" r="2" />
             </svg>
           </a>
+          <a class="icon-button cv-button" href="/cv.pdf" download="Yuan-Zhang-CV.pdf" title="Download CV (PDF)" aria-label="Download CV (PDF)">
+            <ArrowDownTrayIcon aria-hidden="true" /> CV
+          </a>
         </div>
       </div>
     </header>
@@ -34,19 +36,6 @@ import { EnvelopeIcon } from '@heroicons/vue/24/outline'
     <section id="research-interests">
       <h2>Research interests</h2>
       <p>Human–AI Collaboration · Creativity Support Tools · Design Cognition · Interactive Systems</p>
-    </section>
-
-    <section>
-      <h2>Current research</h2>
-      <RouterLink :to="project.path" class="editorial-row">
-        <h3>{{ project.title }}</h3>
-        <p>I’m investigating how people maintain a sense of direction and shared understanding during extended collaboration with AI. I’m particularly interested in what aspects of an evolving collaboration should be made visible to people, and how people can interact with these representations to reflect on and steer their work.</p>
-      </RouterLink>
-    </section>
-
-    <section>
-      <h2><RouterLink to="/design" class="heading-link">Design archive</RouterLink></h2>
-      <p>Architectural design and sketching have shaped how I think. Both taught me to observe how people behave, how their surroundings influence what they do, and how they reshape those surroundings in turn. I’ve also learned that ideas often take shape in the act of making.</p>
     </section>
   </div>
 </template>
@@ -121,7 +110,8 @@ h3 { margin-bottom: 8px; }
 .contact-row .icon-button {
   width: 38px;
   height: 38px;
-  transition: background 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+  border: none;
+  transition: background 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
 .contact-row .icon-button:hover {
   transform: translateY(-1px);
@@ -132,38 +122,16 @@ h3 { margin-bottom: 8px; }
   height: 17px;
 }
 
-.editorial-row {
-  display: block;
-  padding: 12px 16px;
-  margin: -12px -16px;
-  border-radius: 4px;
-  border-left: 2px solid transparent;
-  transition: background 0.22s var(--ease-out), border-color 0.22s var(--ease-out);
-}
-.editorial-row:hover {
-  background: var(--surface-hover);
-  border-left-color: var(--accent);
-  text-decoration: none;
-}
-.editorial-row h3 {
-  color: var(--accent);
-  transition: color 0.2s var(--ease-out);
-}
-.editorial-row:hover h3 {
-  text-decoration: underline;
-}
-
-.heading-link {
-  color: var(--accent);
-}
-.heading-link:hover {
-  text-decoration: underline;
+.contact-row .cv-button {
+  width: auto;
+  padding: 0 10px;
+  gap: 4px;
+  border-radius: 6px;
 }
 
 @media(max-width: 740px) {
   header, section { display: block; padding: 28px 0; }
   .portrait-frame { width: 96px; margin-bottom: 20px; }
   h2 { margin-bottom: 14px; }
-  .editorial-row { padding: 10px 12px; margin: -10px -12px; }
 }
 </style>

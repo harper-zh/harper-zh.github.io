@@ -22,7 +22,7 @@ function step(delta) {
   index.value = (index.value + delta + works.length) % works.length
 }
 function navigate(event) {
-  if (lightboxOpen.value) return
+  if (lightboxOpen.value || !event.target.closest('#design')) return
   if (event.altKey || event.metaKey || event.ctrlKey) return
   if (event.key === 'ArrowLeft') step(-1)
   if (event.key === 'ArrowRight') step(1)
@@ -40,8 +40,8 @@ onUnmounted(() => window.removeEventListener('keydown', navigate))
 <template>
   <section class="archive" aria-label="Design archive" aria-roledescription="carousel">
     <header class="archive-header">
-      <h1>Design archive</h1>
-      <p class="muted">Selected architectural projects and computational design works.</p>
+      <h2>Design archive</h2>
+      <p class="muted">Architectural design and sketching have shaped how I think. Both taught me to observe how people behave, how their surroundings influence what they do, and how they reshape those surroundings in turn.</p>
     </header>
 
     <figure class="viewer">
@@ -69,13 +69,13 @@ onUnmounted(() => window.removeEventListener('keydown', navigate))
         </Transition>
       </div>
 
-      <div class="viewer-bar">
-        <figcaption aria-live="polite" aria-atomic="true">
+      <figcaption class="viewer-bar">
+        <div class="work-caption" aria-live="polite" aria-atomic="true">
           <span class="work-title">{{ current.title }}</span>
           <span v-if="current.partner" class="work-partner">With {{ current.partner }}</span>
-        </figcaption>
+        </div>
         <GalleryControls :index="index" :count="works.length" label="Design archive" @step="step" />
-      </div>
+      </figcaption>
     </figure>
 
     <div class="thumbs" role="group" aria-label="Select work">
@@ -94,15 +94,7 @@ onUnmounted(() => window.removeEventListener('keydown', navigate))
       </button>
     </div>
 
-    <p class="archive-note">
-      Sketches and daily drawings are archived on
-      <a
-        href="https://www.xiaohongshu.com/user/profile/5fe15f78000000000101c1a9"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-link"
-      >Xiaohongshu</a>.
-    </p>
+
 
     <ImageLightbox
       :open="lightboxOpen"
@@ -125,7 +117,7 @@ onUnmounted(() => window.removeEventListener('keydown', navigate))
   border-bottom: 1px solid var(--line);
   margin-bottom: 32px;
 }
-.archive-header h1 {
+.archive-header h2 {
   margin-bottom: 8px;
 }
 .viewer {
@@ -176,7 +168,7 @@ onUnmounted(() => window.removeEventListener('keydown', navigate))
   padding-bottom: 22px;
   border-bottom: 1px solid var(--line);
 }
-figcaption {
+.work-caption {
   margin: 0;
   display: flex;
   align-items: baseline;
@@ -233,13 +225,7 @@ figcaption {
   color: #16221e;
 }
 
-.archive-note {
-  margin-top: 36px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-  font-size: 0.875rem;
-  color: #505b55;
-}
+
 
 @media(max-width: 640px) {
   .viewer-bar {

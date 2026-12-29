@@ -41,30 +41,7 @@ onUnmounted(() => {
   <div class="site-shell" :class="{ 'reference-home': route.path === '/' }">
     <NavBar />
     <main id="main-content" tabindex="-1">
-      <RouterView v-slot="{ Component }">
-        <Transition name="page" mode="out-in">
-          <component :is="Component" :key="route.path" />
-        </Transition>
-      </RouterView>
+      <RouterView :key="route.path" />
     </main>
-    <footer class="site-footer">
-      <span class="footer-label">{{ route.path === '/' ? 'Contact' : 'Yuan Zhang' }}</span>
-      <div class="inline-links">
-        <a href="mailto:31415926harper@gmail.com" aria-label="Email Yuan Zhang" title="Email">Email</a>
-        <a
-          href="https://www.linkedin.com/in/yuan-zhang-769104306"
-          target="_blank"
-          rel="noopener"
-          aria-label="Yuan Zhang on LinkedIn"
-          title="LinkedIn"
-        >LinkedIn</a>
-      </div>
-    </footer>
   </div>
 </template>
-
-<style scoped>
-.footer-label {
-  color: #505b55;
-}
-</style>
